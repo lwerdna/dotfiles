@@ -407,7 +407,14 @@ source ${DOTFILES}/wiki.sh
 
 function prepend_date() {
 	local FPATH=$1
-	sed -i "1i# $(date +"%Y-%m-%d %A")\\n" $FPATH
+
+	if [[ "$(uname -s)" == "Darwin" ]]; then
+	    sed -i '' "1i\\
+# $(date +"%Y-%m-%d %A")\\
+" "$FPATH"
+	else
+	    sed -i "1i# $(date +"%Y-%m-%d %A")\\n" "$FPATH"
+	fi
 }
 
 # append to given file, use detailed date (+time, +day of week)
